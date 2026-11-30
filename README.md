@@ -1,6 +1,6 @@
 # Project-Archive
 
-An internal inventory tracker. Track SKUs, monitor stock levels, log sample orders, and export records to CSV for Excel / SharePoint workflows.
+An internal inventory tracker. Track SKUs, monitor stock levels, log sample orders, and export records to CSV for Excel.
 
 Built with vanilla **JavaScript**, **HTML**, and **CSS** — no frameworks, no dependencies.
 
