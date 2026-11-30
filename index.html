@@ -1,159 +1,220 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Project Archive | Internal Inventory & Sample Tracker</title>
-  <link rel="stylesheet" href="assets/css/style.css" />
-</head>
-<body>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Project Archive | Internal Inventory & Sample Tracker</title>
+        <link rel="stylesheet" href="assets/css/style.css" />
+    </head>
+    <body>
+        <!-- SCREEN 1: LOGIN VIEW -->
+        <main id="login-screen" class="screen active">
+            <div class="login-container">
+                <!-- Custom Key + 'A' Logo SVG matching your wireframe -->
+                <div class="logo-wrapper">
+                    <img class="site-logo" src="assets/logo.png" />
+                </div>
 
-  <!-- SCREEN 1: LOGIN VIEW -->
-  <main id="login-screen" class="screen active">
-    <div class="login-container">
-      <!-- Custom Key + 'A' Logo SVG matching your wireframe -->
-      <div class="logo-wrapper">
-          <img class="site-logo" src="assets/logo.png" />
-      </div>
+                <h1 class="app-title">Project Archive</h1>
 
-      <h1 class="app-title">Project Archive</h1>
+                <form id="login-form" class="login-box">
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Employee ID or Email"
+                        value="demo@admin.com"
+                        required
+                    />
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Password"
+                        value="••••••••"
+                        required
+                    />
+                    <button type="submit" class="btn-primary">Login</button>
+                </form>
+            </div>
+        </main>
 
-      <form id="login-form" class="login-box">
-        <input type="text" id="username" placeholder="Employee ID or Email" value="demo@admin.com" required />
-        <input type="password" id="password" placeholder="Password" value="••••••••" required />
-        <button type="submit" class="btn-primary">Login</button>
-      </form>
-    </div>
-  </main>
+        <!-- SCREEN 2: DASHBOARD VIEW -->
+        <div id="dashboard-screen" class="screen">
+            <!-- Top Header -->
+            <header class="top-bar">
+                <div class="header-logo">
+                    <img class="site-logo" src="assets/logo.png" />
+                    <span class="header-brand">Project Archive</span>
+                </div>
 
-  <!-- SCREEN 2: DASHBOARD VIEW -->
-  <div id="dashboard-screen" class="screen">
-    <!-- Top Header -->
-    <header class="top-bar">
-      <div class="header-logo">
-        <img class="site-logo" src="assets/logo.png" />
-        <span class="header-brand">Project Archive</span>
-      </div>
+                <!-- Hamburger Menu & Actions -->
+                <div class="header-actions">
+                    <button
+                        id="export-csv-btn"
+                        class="btn-outline"
+                        title="Export to Excel/SharePoint CSV"
+                    >
+                        Export CSV
+                    </button>
+                    <button
+                        id="menu-toggle"
+                        class="hamburger-btn"
+                        aria-label="Menu"
+                    >
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </header>
 
-      <!-- Hamburger Menu & Actions -->
-      <div class="header-actions">
-        <button id="export-csv-btn" class="btn-outline" title="Export to Excel/SharePoint CSV">Export CSV</button>
-        <button id="menu-toggle" class="hamburger-btn" aria-label="Menu">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
-    </header>
+            <!-- Dropdown Menu (Hidden by default) -->
+            <nav id="dropdown-menu" class="dropdown-menu hidden">
+                <button id="order-btn">Make Order</button>
+                <button id="open-modal-btn">+ Add New SKU / Sample</button>
+                <button id="logout-btn">Log Out</button>
+            </nav>
 
-    <!-- Dropdown Menu (Hidden by default) -->
-    <nav id="dropdown-menu" class="dropdown-menu hidden">
-      <button id="order-btn">Make Order</button>
-      <button id="open-modal-btn">+ Add New SKU / Sample</button>
-      <button id="logout-btn">Log Out</button>
-    </nav>
+            <main class="dashboard-content">
+                <!-- Search Bar Section -->
+                <section class="search-section">
+                    <input
+                        type="text"
+                        id="search-input"
+                        placeholder="type here (e.g., SKU, iPhone, Charger...)"
+                    />
+                    <button id="search-btn" class="btn-primary">Search</button>
+                </section>
 
-    <main class="dashboard-content">
-      <!-- Search Bar Section -->
-      <section class="search-section">
-        <input type="text" id="search-input" placeholder="type here (e.g., SKU, iPhone, Charger...)" />
-        <button id="search-btn" class="btn-primary">Search</button>
-      </section>
+                <!-- Stats Section -->
+                <section class="stats-wrapper">
+                    <div class="section-tab light">Stats</div>
+                    <div class="stats-panel">
+                        <div class="stat-card">
+                            <span id="stat-items" class="stat-number">0</span>
+                            <span class="stat-label">Total Items</span>
+                        </div>
+                        <div class="stat-card">
+                            <span id="stat-orders" class="stat-number">0</span>
+                            <span class="stat-label">Orders</span>
+                        </div>
+                        <div class="stat-card">
+                            <span id="stat-categories" class="stat-number"
+                                >0</span
+                            >
+                            <span class="stat-label">Categories</span>
+                        </div>
+                    </div>
+                </section>
 
-      <!-- Stats Section -->
-      <section class="stats-wrapper">
-        <div class="section-tab light">Stats</div>
-        <div class="stats-panel">
-          <div class="stat-card">
-            <span id="stat-items" class="stat-number">0</span>
-            <span class="stat-label">Total Items</span>
-          </div>
-          <div class="stat-card">
-            <span id="stat-orders" class="stat-number">0</span>
-            <span class="stat-label">Orders</span>
-          </div>
-          <div class="stat-card">
-            <span id="stat-categories" class="stat-number">0</span>
-            <span class="stat-label">Categories</span>
-          </div>
+                <!-- Improvised Logs & Inventory Tracker Section -->
+                <section class="logs-wrapper">
+                    <div class="logs-header-row">
+                        <div class="section-tab dark">Logs</div>
+                        <button id="quick-add-btn" class="btn-small">
+                            + Log Item
+                        </button>
+                    </div>
+
+                    <div class="logs-panel">
+                        <div class="table-responsive">
+                            <table class="inventory-table">
+                                <thead>
+                                    <tr>
+                                        <th>SKU</th>
+                                        <th>Product / Sample</th>
+                                        <th>Category</th>
+                                        <th>Stock</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="inventory-body">
+                                    <!-- Populated dynamically via app.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </main>
         </div>
-      </section>
 
-      <!-- Improvised Logs & Inventory Tracker Section -->
-      <section class="logs-wrapper">
-        <div class="logs-header-row">
-          <div class="section-tab dark">Logs</div>
-          <button id="quick-add-btn" class="btn-small">+ Log Item</button>
+        <!-- MODAL: ADD NEW ITEM -->
+        <div id="item-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2>Add Inventory / Sample</h2>
+                <form id="add-item-form">
+                    <input
+                        type="text"
+                        id="new-sku"
+                        placeholder="SKU (e.g., PHN-APL-17)"
+                        required
+                    />
+                    <input
+                        type="text"
+                        id="new-name"
+                        placeholder="Product Name (e.g., iPhone 17 Pro)"
+                        required
+                    />
+                    <select id="new-category" required>
+                        <option value="Smartphones">Smartphones</option>
+                        <option value="Demo Units">Demo Units</option>
+                        <option value="Accessories">Accessories</option>
+                        <option value="Refurbished">Refurbished</option>
+                    </select>
+                    <input
+                        type="number"
+                        id="new-stock"
+                        placeholder="Quantity"
+                        min="0"
+                        required
+                    />
+                    <select id="new-status">
+                        <option value="In Stock">In Stock</option>
+                        <option value="Sample Order">Sample Order</option>
+                        <option value="Low Stock">Low Stock</option>
+                    </select>
+                    <div class="modal-buttons">
+                        <button
+                            type="button"
+                            id="close-modal-btn"
+                            class="btn-outline"
+                        >
+                            Cancel
+                        </button>
+                        <button type="submit" class="btn-primary">
+                            Save Entry
+                        </button>
+                    </div>
+                </form>
+            </div>
         </div>
 
-        <div class="logs-panel">
-          <div class="table-responsive">
-            <table class="inventory-table">
-              <thead>
-                <tr>
-                  <th>SKU</th>
-                  <th>Product / Sample</th>
-                  <th>Category</th>
-                  <th>Stock</th>
-                  <th>Status</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody id="inventory-body">
-                <!-- Populated dynamically via app.js -->
-              </tbody>
-            </table>
-          </div>
+        <!-- MODAL: MAKE AN ORDER -->
+        <div id="order-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2>Make an Order</h2>
+                <form id="order-form">
+                    <div
+                        class="items-list"
+                        style="max-height: 300px; overflow-y: scroll"
+                    ></div>
+
+                    <div class="modal-buttons">
+                        <button
+                            type="button"
+                            id="close-order-modal-btn"
+                            class="btn-outline"
+                        >
+                            Cancel
+                        </button>
+                        <button type="submit" class="btn-primary">
+                            Place Order
+                        </button>
+                    </div>
+                </form>
+            </div>
         </div>
-      </section>
-    </main>
-  </div>
 
-  <!-- MODAL: ADD NEW ITEM -->
-  <div id="item-modal" class="modal hidden">
-    <div class="modal-content">
-      <h2>Add Inventory / Sample</h2>
-      <form id="add-item-form">
-        <input type="text" id="new-sku" placeholder="SKU (e.g., PHN-APL-17)" required />
-        <input type="text" id="new-name" placeholder="Product Name (e.g., iPhone 17 Pro)" required />
-        <select id="new-category" required>
-          <option value="Smartphones">Smartphones</option>
-          <option value="Demo Units">Demo Units</option>
-          <option value="Accessories">Accessories</option>
-          <option value="Refurbished">Refurbished</option>
-        </select>
-        <input type="number" id="new-stock" placeholder="Quantity" min="0" required />
-        <select id="new-status">
-          <option value="In Stock">In Stock</option>
-          <option value="Sample Order">Sample Order</option>
-          <option value="Low Stock">Low Stock</option>
-        </select>
-        <div class="modal-buttons">
-          <button type="button" id="close-modal-btn" class="btn-outline">Cancel</button>
-          <button type="submit" class="btn-primary">Save Entry</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL: MAKE AN ORDER -->
-  <div id="order-modal" class="modal hidden">
-    <div class="modal-content">
-      <h2>Make an Order</h2>
-      <form id="order-form">
-        <!--<input type="text" id="new-sku" placeholder="SKU (e.g., PHN-APL-17)" required />-->
-        <!--<input type="text" id="new-name" placeholder="Product Name (e.g., iPhone 17 Pro)" required />-->
-            <div class="items-list" style="height: 300px;"></div>
-
-        <div class="modal-buttons">
-          <button type="button" id="close-order-modal-btn" class="btn-outline">Cancel</button>
-          <button type="submit" class="btn-primary">Place Order</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-
-  <script src="assets/js/app.js"></script>
-</body>
+        <script src="assets/js/app.js"></script>
+    </body>
 </html>
