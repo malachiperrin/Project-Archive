@@ -6,6 +6,10 @@ Built with vanilla **JavaScript**, **HTML**, and **CSS** — no frameworks, no d
 
 ---
 
+## The Initial Design
+Key: Keep it simple to use.
+![Design Board](assets/designboard.png)
+
 ## 🔐 Login & Session
 
 Simple login screen with a persistent session — stay logged in across visits via browser local storage, and log out anytime from the dashboard menu.
