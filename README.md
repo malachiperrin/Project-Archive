@@ -6,8 +6,10 @@ Built with vanilla **JavaScript**, **HTML**, and **CSS** — no frameworks, no d
 
 ---
 
-## The Initial Design
-Key: Keep it simple to use.
+## 🖌️ The Initial Design
+
+**Key:** Keep it simple to use. No distractions.
+
 ![Design Board](assets/designboard.png)
 
 ## 🔐 Login & Session
