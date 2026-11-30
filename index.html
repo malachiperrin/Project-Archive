@@ -19,7 +19,7 @@
       <h1 class="app-title">Project Archive</h1>
 
       <form id="login-form" class="login-box">
-        <input type="text" id="username" placeholder="Employee ID or Email" value="demo@metro1.com" required />
+        <input type="text" id="username" placeholder="Employee ID or Email" value="demo@admin.com" required />
         <input type="password" id="password" placeholder="Password" value="••••••••" required />
         <button type="submit" class="btn-primary">Login</button>
       </form>
@@ -48,6 +48,7 @@
 
     <!-- Dropdown Menu (Hidden by default) -->
     <nav id="dropdown-menu" class="dropdown-menu hidden">
+      <button id="order-btn">Make Order</button>
       <button id="open-modal-btn">+ Add New SKU / Sample</button>
       <button id="logout-btn">Log Out</button>
     </nav>
@@ -134,6 +135,24 @@
       </form>
     </div>
   </div>
+
+  <!-- MODAL: MAKE AN ORDER -->
+  <div id="order-modal" class="modal hidden">
+    <div class="modal-content">
+      <h2>Make an Order</h2>
+      <form id="order-form">
+        <!--<input type="text" id="new-sku" placeholder="SKU (e.g., PHN-APL-17)" required />-->
+        <!--<input type="text" id="new-name" placeholder="Product Name (e.g., iPhone 17 Pro)" required />-->
+            <div class="items-list" style="height: 300px;"></div>
+
+        <div class="modal-buttons">
+          <button type="button" id="close-order-modal-btn" class="btn-outline">Cancel</button>
+          <button type="submit" class="btn-primary">Place Order</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
 
   <script src="assets/js/app.js"></script>
 </body>
