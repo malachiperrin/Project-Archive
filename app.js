@@ -12,6 +12,14 @@ let inventoryData = [
   { sku: "SMP-APL-02", name: "Retail Display Kit - Q4 Lineup", category: "Demo Units", stock: 4, status: "Sample Order" }
 ];
 
+
+
+/**
+ * Author: Mal
+ * Date: 11/28/26
+ * Description: defined an order object and an array of orders.
+ */
+
 let orders = {
 
 }
@@ -20,6 +28,8 @@ const order = {
   items: [],
   isCompleted: false
 };
+
+// End
 
 
 // DOM Elements
@@ -169,27 +179,44 @@ closeModalBtn.addEventListener("click", () => {
 });
 
 // Order items select
+
+const divArea = document.querySelector('.items-list');
 function displayOrderItems(data) {
   data.forEach((item, index) => {
-    const divArea = document.querySelector('.items-list');
     // ${item.sku}, ${item.name}, ${item.category}, ${item.stock}
     const html = `
       <div class="order-form-group">
         <div class="inline-form-group">
-          <label for="order-items">${item.name}</label>
-          <input type="checkbox" name="order-items" value="${item.sku}" />
+          <span>${item.name}</span>
+          <input type="checkbox" class="order-items" />
         </div>
 
         <div>
-            <input style="font-size: 12px;" type="number" step="1" min="1" name="qty" placeholder="QTY">
+            <input style="width: 100px;font-size: 12px;" type="number" step="1" min="1" name="${item.sku}-qty" placeholder="QTY" disabled>
         </div>
       </div>
     `;
     divArea.insertAdjacentHTML('afterbegin', html)
   });
 }
-
 // Order items select end
+
+
+// 1. Listen on the static parent container
+divArea.addEventListener('change', (e) => {
+  // Check if the element that changed is one of the checkboxes
+  if (e.target.matches('input[class="order-items"]')) {
+    // Find the nearest .order-form-group wrapper and its quantity input
+    const row = e.target.closest('.order-form-group');
+    const qtyInput = row.querySelector('input[type="number"]');
+
+    // Enable the QTY input when checked, disable when unchecked
+    qtyInput.disabled = !e.target.checked;
+    if (!e.target.checked) {
+      qtyInput.value = '';
+    }
+  }
+});
 
 
 addItemForm.addEventListener("submit", (e) => {
@@ -226,11 +253,14 @@ exportCsvBtn.addEventListener("click", () => {
 });
 
 
-// Handle LocalStorage
+// Handles basic login system with LocalStorage
+
+// checks if user is currently logged in
 function activateLocalStorage() {
   localStorage.setItem('isLoggedIn', true);
 }
 
+// if user is logged in, authentication will be skipped
 function checkLocalStorage() {
   if (localStorage.getItem('isLoggedIn')) {
     return true;
@@ -238,6 +268,7 @@ function checkLocalStorage() {
   return false;
 }
 
+// handles logout, localstorage is cleared
 function removeLocalStorage() {
   localStorage.removeItem('isLoggedIn');
 }
